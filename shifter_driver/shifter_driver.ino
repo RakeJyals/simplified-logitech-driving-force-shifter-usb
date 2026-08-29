@@ -10,13 +10,13 @@ int xAxisValue;
 int yAxisValue;
 
 // Other definitions
-char currentState = 0;
-char previousState = 0;
+char currentState = '0';
+char previousState = '0';
 // !! Modify these as needed for your individual shifter and wiring !!
-int yThresholdUpper = 800;
-int yThresholdLower = 200;
-int xThresholdLeft = 375;
-int xThresholdRight = 600;
+const int yThresholdUpper = 800;
+const int yThresholdLower = 200;
+const int xThresholdLeft = 375;
+const int xThresholdRight = 600;
 
 void setup() {
   Serial.begin(9600);
@@ -37,37 +37,37 @@ void loop() {
   */
   if (yAxisValue > yThresholdUpper) {
     if (xAxisValue < xThresholdLeft) {
-     currentState = "1"; 
+     currentState = '1'; 
     }
     else if (xAxisValue < xThresholdRight) {
-      currentState = "3";
+      currentState = '3';
     }
     else {
-      currentState = "5";
+      currentState = '5';
     }
   }
   else if (yAxisValue < yThresholdLower) {
     if (xAxisValue < xThresholdLeft) {
-      currentState = "2";
+      currentState = '2';
     }
     else if (xAxisValue < xThresholdRight) {
-      currentState = "4";
+      currentState = '4';
     }
     else if (reverseState == 0) {
-      currentState = "6";
+      currentState = '6';
     }
     else {
-      currentState = "7";
+      currentState = '7';
     }
   }
   else {  // TODO custom state/option for neutral but reverse pin is active
-    currentState = "0";
+    currentState = '0';
   }
   
   // Determine if new keypress is needed
   if (currentState != previousState) {
    previousState = currentState;
-   if (currentState != "0") {
+   if (currentState != '0') {
      Serial.println(currentState);
    }
   }
