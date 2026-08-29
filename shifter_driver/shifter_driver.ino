@@ -60,15 +60,16 @@ void loop() {
       currentState = '7';
     }
   }
-  else {  // TODO custom state/option for neutral but reverse pin is active
+  else if (reverseState == 0) {
     currentState = '0';
+  }
+  else {
+    currentState = '8';
   }
   
   // Determine if new keypress is needed
   if (currentState != previousState) {
    previousState = currentState;
-   if (currentState != '0') {
-     Serial.println(currentState);
-   }
+   Serial.println(currentState);
   }
 }
