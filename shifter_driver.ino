@@ -12,6 +12,11 @@ int yAxisValue;
 // Other definitions
 char currentState = 0;
 char previousState = 0;
+// !! Modify these as needed for your individual shifter and wiring !!
+int yThresholdUpper = 800;
+int yThresholdLower = 200;
+int xThresholdLeft = 375;
+int xThresholdRight = 600;
 
 void setup() {
   Serial.begin(9600);
@@ -30,22 +35,22 @@ void loop() {
   /* While there exists a more elegant way of doing this using arithmetic, that would compromise the number of 
      CPU cycles required with no additional benefit.
   */
-  if (yAxisValue > 800) {
-    if (xAxisValue < 375) {
+  if (yAxisValue > yThresholdUpper) {
+    if (xAxisValue < xThresholdLeft) {
      currentState = "1"; 
     }
-    else if (xAxisValue < 600) {
+    else if (xAxisValue < xThresholdRight) {
       currentState = "3";
     }
     else {
       currentState = "5";
     }
   }
-  else if (yAxisValue < 200) {
-    if (xAxisValue < 375) {
+  else if (yAxisValue < yThresholdLower) {
+    if (xAxisValue < xThresholdLeft) {
       currentState = "2";
     }
-    else if (xAxisValue < 600) {
+    else if (xAxisValue < xThresholdRight) {
       currentState = "4";
     }
     else if (reverseState == 0) {
