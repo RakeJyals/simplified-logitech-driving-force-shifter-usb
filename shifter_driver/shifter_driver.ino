@@ -12,6 +12,7 @@ int yAxisValue;
 // Other definitions
 char currentState = '0';
 char previousState = '0';
+//bool recentReverse = false;
 // !! Modify these as needed for your individual shifter and wiring !!
 const int yThresholdUpper = 800;
 const int yThresholdLower = 200;
@@ -58,16 +59,17 @@ void loop() {
     }
     else {
       currentState = '7';
+      //recentReverse = true;
     }
   }
   else if (reverseState == 0) {
     currentState = '0';
   }
   else {
-    currentState = '8';
+    //currentState = '8';  // TODO custom behavior for only sending this out if reverse is pushed and released without being put into gear (i.e. last 2 states were not 7, 8)
   }
   
-  // Determine if new keypress is needed
+  // Determine if new keypress is needed (not sure whether to only send updates upon changes)
   if (currentState != previousState) {
    previousState = currentState;
    Serial.println(currentState);
