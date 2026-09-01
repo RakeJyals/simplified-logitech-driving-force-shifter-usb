@@ -14,8 +14,8 @@ char currentState = '0';
 char previousState = '0';
 //bool recentReverse = false;
 // !! Modify these as needed for your individual shifter and wiring !!
-const int yThresholdUpper = 800;
-const int yThresholdLower = 200;
+const int yThresholdUpper = 700;
+const int yThresholdLower = 300;
 const int xThresholdLeft = 375;
 const int xThresholdRight = 600;
 
